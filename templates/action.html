@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ task_title }} - {{ line }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 18px; background:#f5f6fa; }
+    .card { background:white; border-radius:14px; padding:16px; max-width:520px; margin:0 auto; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+    h2 { margin: 0 0 10px; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; background:#eef; margin-bottom:12px; }
+    label { display:block; margin:10px 0 6px; font-weight:600; }
+    input, select { width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; font-size:16px; }
+    button { width:100%; padding:14px; border:none; border-radius:12px; font-size:18px; font-weight:700; margin-top:14px; }
+    .done { background:#1f9d55; color:white; }
+    .pending { background:#d64545; color:white; }
+    .hint { color:#555; font-size:13px; margin-top:10px; }
+    a { color:#3b5bdb; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="pill">Line: <b>{{ line }}</b> • Task: <b>{{ task_title }}</b></div>
+    <h2>{{ task_title }} Checklist</h2>
+
+    {% if done %}
+      <button class="done" disabled>DONE (Today)</button>
+      <p class="hint">This task is already completed for today. You can go back to the <a href="/dashboard">Dashboard</a>.</p>
+    {% else %}
+      <form method="post" action="/submit">
+        <input type="hidden" name="task" value="{{ task }}" />
+
+        <label>Machine Line</label>
+        <select name="line" required>
+          {% for l in lines %}
+            <option value="{{ l }}" {% if l == line %}selected{% endif %}>{{ l }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Name</label>
+        <input name="name" placeholder="Enter your name" required />
+
+        <label>Employee ID</label>
+        <input name="employee_id" placeholder="Enter employee ID" required />
+
+        <button class="pending" type="submit">COMPLETE</button>
+        <p class="hint">After submit, status turns GREEN on dashboard.</p>
+      </form>
+    {% endif %}
+  </div>
+</body>
+</html>

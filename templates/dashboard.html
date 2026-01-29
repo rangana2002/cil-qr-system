@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CIL - Line 3 Daily Checklist</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#0b2a3c;
+      --card:#0f1a2e; --stroke:rgba(255,255,255,.10);
+      --text:#eaf1ff; --muted:rgba(234,241,255,.75);
+      --good1:#22c55e; --good2:#16a34a;
+      --warn1:#fb7185; --warn2:#ef4444;
+      --btn:#60a5fa;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:18px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: radial-gradient(900px 600px at 10% 10%, #1b3b8a44, transparent 60%),
+                  radial-gradient(900px 600px at 90% 20%, #00d4ff26, transparent 55%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:980px; margin:0 auto;}
+    .top{
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+      padding:16px 18px;
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .title{display:flex; flex-direction:column; gap:4px;}
+    .title h1{margin:0; font-size:22px; letter-spacing:.2px;}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06);
+      width:max-content;
+      color:var(--muted); font-size:13px;
+    }
+    .btn{
+      border:none; cursor:pointer;
+      padding:10px 14px; border-radius:12px;
+      color:var(--text);
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--stroke);
+      font-weight:800;
+      text-decoration:none;
+    }
+    .btn:hover{filter:brightness(1.08)}
+    .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px;}
+    .card{
+      border:1px solid var(--stroke);
+      background:rgba(15,26,46,.78);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .two{grid-template-columns: 1fr;}
+    }
+    label{display:block; font-weight:800; margin:10px 0 6px; color:var(--muted)}
+    input, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-size:16px;
+      outline:none;
+    }
+    input::placeholder{color:rgba(234,241,255,.55)}
+    .tasks{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:10px;
+    }
+    @media (max-width: 720px){
+      .tasks{grid-template-columns:1fr;}
+    }
+    .task{
+      border-radius:18px;
+      border:1px solid var(--stroke);
+      padding:14px;
+      background:rgba(255,255,255,.05);
+      display:flex; flex-direction:column; gap:10px;
+      min-height:130px;
+    }
+    .task h3{margin:0; font-size:16px;}
+    .status{font-size:13px; color:var(--muted);}
+    .big{
+      width:100%;
+      padding:14px 14px;
+      border-radius:14px;
+      border:none;
+      font-size:18px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .done{
+      background: linear-gradient(135deg, var(--good1), var(--good2));
+      color:#07210f;
+    }
+    .pending{
+      background: linear-gradient(135deg, var(--warn1), var(--warn2));
+      color:#2a0b10;
+    }
+    .big:disabled{
+      cursor:not-allowed;
+      opacity:.75;
+      filter:saturate(.85);
+    }
+    .foot{
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+      color:var(--muted); font-size:13px; margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="title">
+        <h1>Daily CIL Checklist — <span style="opacity:.95;">Line 3</span></h1>
+        <div class="pill">Date: <b style="color:var(--text)">{{ date }}</b></div>
+      </div>
+      <a class="btn" href="/export/excel">Export Excel</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="pill">Operator Details</div>
+
+        <form id="cilForm" method="post" action="/submit">
+          <div class="two">
+            <div>
+              <label>Name</label>
+              <input name="name" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label>Employee ID</label>
+              <input name="employee_id" placeholder="Enter employee ID" required />
+            </div>
+          </div>
+
+          <div class="two" style="margin-top:6px;">
+            <div>
+              <label>Machine Line</label>
+              <select name="line" required>
+                <option value="Line 3" selected>Line 3</option>
+              </select>
+            </div>
+            <div>
+              <label style="opacity:0;">x</label>
+              <div class="pill" style="width:100%; justify-content:center;">
+                Scan QR → Fill details → Tap DONE
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons send task value -->
+          <div class="tasks">
+            {% set info_clean = status["Line 3"]["cleaning"] %}
+            {% set info_insp  = status["Line 3"]["inspection"] %}
+            {% set info_lube  = status["Line 3"]["lubrication"] %}
+
+            <div class="task">
+              <h3>Cleaning</h3>
+              <div class="status">
+                {% if info_clean %}
+                  ✅ DONE — {{ info_clean.time }} ({{ info_clean.employee_id }} • {{ info_clean.name }})
+                {% else %}
+                  ⛔ PENDING — Not completed
+                {% endif %}
+              </div>
+              <button class="big {% if info_clean %}done{% else %}pending{% endif %}"
+                      type="submit" name="task" value="cleaning"
+                      {% if info_clean %}disabled{% endif %}>
+                {% if info_clean %}DONE{% else %}MARK DONE{% endif %}
+              </button>
+            </div>
+
+            <div class="task">
+              <h3>Inspection</h3>
+              <div class="status">
+                {% if info_insp %}
+                  ✅ DONE — {{ info_insp.time }} ({{ info_insp.employee_id }} • {{ info_insp.name }})
+                {% else %}
+                  ⛔ PENDING — Not completed
+                {% endif %}
+              </div>
+              <button class="big {% if info_insp %}done{% else %}pending{% endif %}"
+                      type="submit" name="task" value="inspection"
+                      {% if info_insp %}disabled{% endif %}>
+                {% if info_insp %}DONE{% else %}MARK DONE{% endif %}
+              </button>
+            </div>
+
+            <div class="task">
+              <h3>Lubrication</h3>
+              <div class="status">
+                {% if info_lube %}
+                  ✅ DONE — {{ info_lube.time }} ({{ info_lube.employee_id }} • {{ info_lube.name }})
+                {% else %}
+                  ⛔ PENDING — Not completed
+                {% endif %}
+              </div>
+              <button class="big {% if info_lube %}done{% else %}pending{% endif %}"
+                      type="submit" name="task" value="lubrication"
+                      {% if info_lube %}disabled{% endif %}>
+                {% if info_lube %}DONE{% else %}MARK DONE{% endif %}
+              </button>
+            </div>
+          </div>
+
+          <div class="foot">
+            <div>Tip: Use large buttons for gloves-friendly use.</div>
+            <div>All actions are recorded with date & time.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
